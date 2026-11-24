@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="BlitzHash Launch-Ready Check — scan a live URL for security headers, leaked secrets, rate limits, SEO basics, and auth smells. Free launch score out of 100." />
+  <meta name="description" content="BlitzHash Launch-Ready Check — scan a live URL for security headers, leaked secrets, rate limits, SEO basics, auth smells, leftover files, broken links and public source maps. Launch score out of 100." />
   <meta property="og:title" content="BlitzHash Launch-Ready Check" />
   <title>BlitzHash Launch-Ready Check</title>
   <link rel="stylesheet" href="/styles.css" />
@@ -13,7 +13,7 @@
     <header>
       <p class="eyebrow">BlitzHash · Check stage</p>
       <h1>Launch-Ready Check</h1>
-      <p class="lede">Paste your live app URL. Get a launch score out of 100 — security headers, leaked keys, rate-limit signals, SEO basics, and auth redirect smells. Built for founders shipping with Lovable, Bolt, Cursor, v0, and friends.</p>
+      <p class="lede">Paste your live app URL. Get a launch score out of 100 — security headers, leaked keys, rate-limit signals, SEO basics, auth redirect smells, leftover files, broken links and public source maps. Built for founders shipping with Lovable, Bolt, Cursor, v0, and friends.</p>
     </header>
 
     <form id="scan-form" class="card">
@@ -32,6 +32,7 @@
       <h2>What we check</h2>
       <ul>
         <li>Security headers (CSP, HSTS, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy)</li>
+        <li>Site health: leftover files such as /.env, broken same-origin links, slow first-byte, public source maps</li>
         <li>Exposed secret patterns in HTML / same-origin JS bundles</li>
         <li>Rate-limit header signals (gentle one-request probe)</li>
         <li>SEO basics: title, meta description, og:title, viewport, robots</li>

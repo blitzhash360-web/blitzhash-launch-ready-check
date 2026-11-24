@@ -17,6 +17,7 @@ Options:
   --no-color          Disable ANSI colors
   --no-probe          Skip the gentle rate-limit probe request
   --no-scripts        Do not fetch same-origin <script src> bundles
+  --no-crawl          Skip the first-party site-health pass (leftover paths, broken links, public maps)
   --fail-under <n>    Exit 1 if score is below n (default: disabled)
   --help, -h          Show help
 
@@ -36,6 +37,7 @@ function parseArgs(argv) {
     color: true,
     probe: true,
     scripts: true,
+    crawl: true,
     failUnder: null,
   };
   for (let i = 0; i < argv.length; i++) {
@@ -45,6 +47,7 @@ function parseArgs(argv) {
     else if (a === '--no-color') opts.color = false;
     else if (a === '--no-probe') opts.probe = false;
     else if (a === '--no-scripts') opts.scripts = false;
+    else if (a === '--no-crawl') opts.crawl = false;
     else if (a === '--url' || a === '-u') opts.url = argv[++i];
     else if (a === '--fail-under') opts.failUnder = Number(argv[++i]);
     else if (a.startsWith('--url=')) opts.url = a.slice(6);
@@ -70,6 +73,7 @@ async function main() {
   const report = await scanUrl(opts.url, {
     probeRateLimit: opts.probe,
     fetchScripts: opts.scripts,
+    crawl: opts.crawl,
   });
 
   console.log(formatReport(report, { color: opts.color && !opts.json, json: opts.json }));

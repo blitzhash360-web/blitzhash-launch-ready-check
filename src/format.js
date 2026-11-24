@@ -31,7 +31,7 @@ function formatReport(report, { color = true, json = false } = {}) {
   const c = (code, t) => colorize(color, code, t);
 
   lines.push(c(BOLD, 'BlitzHash Launch-Ready Check'));
-  lines.push(c(DIM, 'Security headers · secrets · rate limits · SEO · auth smells'));
+  lines.push(c(DIM, 'Security headers · secrets · rate limits · SEO · auth smells · site health'));
   lines.push('');
 
   if (!report.ok) {

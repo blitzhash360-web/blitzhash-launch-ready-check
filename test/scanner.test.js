@@ -47,6 +47,12 @@ describe('scan fixture site', () => {
     assert.ok(cats.has('auth'), 'auth');
     assert.ok(cats.has('rate_limit'), 'rate_limit');
     assert.ok(report.categories.secrets.count >= 1);
+    assert.ok(cats.has('health'), 'health findings');
+    const healthIds = report.findings.filter((f) => f.category === 'health').map((f) => f.id);
+    assert.ok(healthIds.includes('sensitive_path'), healthIds);
+    assert.ok(healthIds.includes('broken_link'), healthIds);
+    assert.ok(report.categories.health.max === 10);
+    assert.ok(report.categories.health.score < 10);
   });
 });
 
@@ -59,7 +65,18 @@ describe('scan against mock good-ish response', () => {
       <meta name="viewport" content="width=device-width, initial-scale=1" />
     </head><body><h1>Hello</h1></body></html>`;
 
-    const fetchImpl = async () => ({
+    const fetchImpl = async (url) => {
+      const path = (() => { try { return new URL(url).pathname; } catch { return '/'; } })();
+      if (path !== '/' && path !== '') {
+        return {
+          ok: false,
+          status: 404,
+          url: String(url),
+          headers: { forEach(cb) { cb('text/plain', 'content-type'); } },
+          async text() { return 'not found'; },
+        };
+      }
+      return {
       ok: true,
       status: 200,
       url: 'https://good.example/',
@@ -82,7 +99,8 @@ describe('scan against mock good-ish response', () => {
       async text() {
         return html;
       },
-    });
+    };
+    };
 
     const report = await scanUrl('https://good.example/', {
       fetchImpl,

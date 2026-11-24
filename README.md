@@ -1,6 +1,6 @@
 # BlitzHash Launch-Ready Check
 
-**Scan a live URL before launch: security headers, leaked keys, rate-limit signals, SEO basics and auth smells, with a score out of 100 and a fix for each finding. No account, no keys.**
+**Scan a live URL before launch: security headers, leaked keys, rate-limit signals, SEO basics, auth smells, leftover files, broken links and public source maps, with a score out of 100 and a fix for each finding. No account, no keys.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
 [![Node >=18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
@@ -26,7 +26,7 @@ git clone https://github.com/blitzhash360-web/blitzhash-launch-ready-check.git
 cd blitzhash-launch-ready-check && npm install && npm start
 ```
 
-No API keys. No account. It sends a few ordinary GET requests (plus one gentle rate-limit probe, which `--no-probe` turns off).
+No API keys. No account. It sends ordinary GET requests to the URL you give (plus one gentle rate-limit probe, which `--no-probe` turns off), then a first-party site-health pass: a short list of leftover paths such as `/.env` and `/.git/HEAD`, same-origin links on the start page (capped), and `.map` files next to your own scripts. Use `--no-crawl` to skip that pass. Point it only at a site you own or have permission to test.
 
 <details>
 <summary>One-click deploy of the web UI (Railway, Render)</summary>
@@ -37,6 +37,19 @@ No API keys. No account. It sends a few ordinary GET requests (plus one gentle r
 These buttons deploy the Dockerfile. You can also run the image on Zeabur, Fly or any container host.
 
 </details>
+
+## Site health (v1.1)
+
+The same scan now does a first-party health pass on the host you provided:
+
+- Leftover files that should not be public (`/.env`, `/.git/HEAD`, a short documented list — not a brute-force probe)
+- Broken same-origin links on the start page (capped at 20)
+- Pages that take more than 2 seconds to respond (first-byte only)
+- Public JavaScript source maps next to your own scripts
+
+Findings can take up to 10 points off the launch score. This is not a crawler for other people's sites, and it does not follow off-origin links. `--no-crawl` turns the pass off.
+
+The crawler is original BlitzHash work. It was inspired by the *idea* of a first-party pre-launch crawl, not by vendoring any third-party crawling library.
 
 ## What it checks
 

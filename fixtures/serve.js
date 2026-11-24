@@ -24,6 +24,10 @@ const server = http.createServer((req, res) => {
   res.setHeader('Set-Cookie', 'session=fixture; Path=/'); // missing HttpOnly + Secure
   let urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
   if (urlPath === '/') urlPath = '/index.html';
+  if (urlPath === '/.env') {
+    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+    return res.end('FAKE_FIXTURE=1\n# leftover env file for the site-health check; no real secrets\n');
+  }
   const file = path.normalize(path.join(ROOT, urlPath));
   if (!file.startsWith(ROOT)) {
     res.writeHead(403);

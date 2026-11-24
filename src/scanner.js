@@ -5,9 +5,10 @@ const { scanText } = require('./secrets');
 const { checkSeo } = require('./seo');
 const { checkAuthSmells } = require('./auth');
 const { checkRateLimit } = require('./ratelimit');
+const { checkSiteHealth } = require('./health');
 
 const DEFAULT_UA =
-  'blitzhash-launch-ready-check/1.0 (+https://blitzhash.com; launch-readiness scanner)';
+  'blitzhash-launch-ready-check/1.1 (+https://blitzhash.com; launch-readiness scanner)';
 
 function normalizeUrl(input) {
   let u = String(input || '').trim();
@@ -180,8 +181,22 @@ async function scanUrl(urlInput, options = {}) {
   findings.push(...auth.findings);
   const authScore = scale(auth.earned, auth.possible, 10);
 
+  // --- Site health (penalty up to 10, first-party only) ---
+  let health = { findings: [], penalty: 0, meta: { skipped: true } };
+  if (options.crawl !== false) {
+    health = await checkSiteHealth({
+      finalUrl,
+      html,
+      fetchImpl,
+      timeoutMs: Math.min(timeoutMs, 8000),
+      ua: DEFAULT_UA,
+    });
+    findings.push(...health.findings);
+  }
+  const healthScore = 10 - (health.penalty || 0);
+
   const score = Math.round(
-    Math.max(0, Math.min(100, headersScore + secretsScore + rateScore + seoScore + authScore))
+    Math.max(0, Math.min(100, headersScore + secretsScore + rateScore + seoScore + authScore - (health.penalty || 0)))
   );
 
   const severityRank = { critical: 0, high: 1, medium: 2, low: 3 };
@@ -204,6 +219,7 @@ async function scanUrl(urlInput, options = {}) {
       rate_limit: { score: Math.round(rateScore), max: 15, detail: rl.detail, probed: rl.probed },
       seo: { score: Math.round(seoScore), max: 15, meta: seoMeta },
       auth: { score: Math.round(authScore), max: 10 },
+      health: { score: Math.round(healthScore), max: 10, detail: health.meta },
     },
     findings,
     durationMs: Date.now() - started,

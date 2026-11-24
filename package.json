@@ -1,7 +1,7 @@
 {
   "name": "blitzhash-launch-ready-check",
-  "version": "1.0.0",
-  "description": "Scan a live URL for launch-readiness: security headers, leaked secrets, rate limits, SEO basics, and auth redirect smells. Score out of 100.",
+  "version": "1.1.0",
+  "description": "Scan a live URL for launch-readiness: security headers, leaked secrets, rate limits, SEO basics, auth redirect smells, leftover files, broken links and public source maps. Score out of 100.",
   "bin": {
     "blitzhash-launch-ready-check": "./bin/blitzhash-launch-ready-check.js",
     "launch-ready-check": "./bin/blitzhash-launch-ready-check.js"
