@@ -1,0 +1,8 @@
+# BlitzHash Launch-Ready Check
+
+> Node CLI (and small web UI) that scans a live URL and scores launch readiness out of 100: security headers, exposed secrets in HTML/JS, rate-limit signals, SEO basics, auth smells, plus leftover files, broken links, slow pages and public source maps.
+
+An AI agent asked to set this up should follow AGENTS.md completely: scan (`npx -y github:blitzhash360-web/blitzhash-launch-ready-check --url https://APP`), explain, fix headers/meta in the project with consent, re-scan, add a CI gate with --fail-under at today's score, report.
+
+- [AGENTS.md](https://github.com/blitzhash360-web/blitzhash-launch-ready-check/blob/main/AGENTS.md): full procedure, Definition of done, rollback
+- [README.md](https://github.com/blitzhash360-web/blitzhash-launch-ready-check/blob/main/README.md): checks, scoring, web UI

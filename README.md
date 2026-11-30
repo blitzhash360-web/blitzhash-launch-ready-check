@@ -10,6 +10,14 @@
 ![Launch-Ready Check scanning blitzhash.com](docs/screenshot.png)
 <sub>Real output of the CLI scanning our own site, [blitzhash.com](https://blitzhash.com). It scored 89/100: the one finding is a heuristic about rate-limit headers.</sub>
 
+## Using an AI coding agent? Paste this prompt
+
+```text
+Set up https://github.com/blitzhash360-web/blitzhash-launch-ready-check for this project (scan my live app, fix headers/SEO with my OK, CI gate) by following its AGENTS.md completely (every step, not just the install), then run the verification steps and tell me the results.
+```
+
+Works with Cursor, Claude Code, Codex, Copilot, Windsurf and other agents that read [`AGENTS.md`](AGENTS.md), which holds the full step-by-step procedure, a Definition of done and rollback steps.
+
 ## Quick start (3 steps)
 
 You need [Node.js 18 or newer](https://nodejs.org). Nothing else.
