@@ -132,7 +132,7 @@ This tool is a **fast heuristic first pass**, not a security audit or penetratio
 - Backups, restore drills, observability, and incident response
 - Legal / privacy (terms, retention, subprocessors) for your market
 
-**Free 15-minute launch review:** we look at your AI-built app and say what’s risky — [book at blitzhash.com](https://blitzhash.com). Paid work is custom-quote after discovery.
+**15-minute launch review:** we look at your AI-built app and say what’s risky — [book at blitzhash.com/check](https://blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=blitzhash-launch-ready-check). Launch-Ready Check $299; Fix Sprint from $750.
 
 ## Credits
 
@@ -147,4 +147,4 @@ MIT © BlitzHash
 
 ---
 
-Built by BlitzHash: need a senior team to check or scale your AI-built app? Free assessment at [https://blitzhash.com](https://blitzhash.com)
+Want a person to read your results? 15-minute launch review: [blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=blitzhash-launch-ready-check](https://blitzhash.com/check?utm_source=github&utm_medium=readme&utm_campaign=blitzhash-launch-ready-check)
