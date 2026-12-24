@@ -1,6 +1,6 @@
 {
   "name": "blitzhash-launch-ready-check",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Scan an AI-built app before launch: security headers, leaked secret patterns, rate limits, SEO, auth smells and site health, scored out of 100 with fixes. CLI, web UI and MCP server for Cursor/Claude Code.",
   "bin": {
     "blitzhash-launch-ready-check": "./bin/blitzhash-launch-ready-check.js",
@@ -64,5 +64,6 @@
   ],
   "dependencies": {
     "express": "^4.21.2"
-  }
+  },
+  "mcpName": "io.github.blitzhash360-web/blitzhash-launch-ready-check"
 }
