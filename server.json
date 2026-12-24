@@ -1,5 +1,5 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "description": "Scan an AI-built app before launch: headers, leaked secrets, rate limits, SEO, auth, scored /100.",
   "name": "io.github.blitzhash360-web/blitzhash-launch-ready-check",
   "packages": [
