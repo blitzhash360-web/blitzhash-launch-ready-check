@@ -1,0 +1,1 @@
+{"mcpServers":{"blitzhash-launch-ready-check":{"args":["${CURSOR_PLUGIN_ROOT}/bin/blitzhash-mcp.js"],"command":"node"}}}

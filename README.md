@@ -46,6 +46,25 @@ These buttons deploy the Dockerfile. You can also run the image on Zeabur, Fly o
 
 </details>
 
+## Use it inside your AI code editor (MCP)
+
+Stuck on launch/security problems in Cursor, Claude Code, VS Code or Windsurf? Add the MCP server and ask your editor to scan your live app. Tools: `scan_launch_readiness`, `explain_finding`, `blitzhash_offers`. Read-only, no account, no API key; secret values are never printed.
+
+Cursor / Claude Code / VS Code (`.cursor/mcp.json`, `.mcp.json`, `.vscode/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "blitzhash-launch-ready-check": {
+      "command": "npx",
+      "args": ["-y", "-p", "github:blitzhash360-web/blitzhash-launch-ready-check", "blitzhash-launch-ready-mcp"]
+    }
+  }
+}
+```
+
+This repo also ships a Cursor plugin manifest (`.cursor-plugin/plugin.json` + `mcp.json`), a Claude Code plugin (`.claude-plugin/plugin.json` + `skills/launch-ready-check/SKILL.md`), and an MCP Registry `server.json`. Heuristic first pass, not a pentest. Want a senior engineer to review the real app? [Launch-Ready Check, $299](https://blitzhash.com/check) · [Self-Check](https://blitzhash.com/self-check).
+
 ## Site health (v1.1)
 
 The same scan now does a first-party health pass on the host you provided:
