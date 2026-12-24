@@ -1,0 +1,1 @@
+{"mcpServers":{"blitzhash-launch-ready-check":{"args":["-y","-p","github:blitzhash360-web/blitzhash-launch-ready-check","blitzhash-launch-ready-mcp"],"command":"npx"}}}

@@ -1,10 +1,11 @@
 {
   "name": "blitzhash-launch-ready-check",
-  "version": "1.1.0",
-  "description": "Scan a live URL for launch-readiness: security headers, leaked secrets, rate limits, SEO basics, auth redirect smells, leftover files, broken links and public source maps. Score out of 100.",
+  "version": "1.2.0",
+  "description": "Scan an AI-built app before launch: security headers, leaked secret patterns, rate limits, SEO, auth smells and site health, scored out of 100 with fixes. CLI, web UI and MCP server for Cursor/Claude Code.",
   "bin": {
     "blitzhash-launch-ready-check": "./bin/blitzhash-launch-ready-check.js",
-    "launch-ready-check": "./bin/blitzhash-launch-ready-check.js"
+    "launch-ready-check": "./bin/blitzhash-launch-ready-check.js",
+    "blitzhash-launch-ready-mcp": "./bin/blitzhash-mcp.js"
   },
   "main": "./src/index.js",
   "type": "commonjs",
@@ -15,18 +16,25 @@
     "start": "node src/server.js",
     "cli": "node bin/blitzhash-launch-ready-check.js",
     "test": "node --test test/*.test.js",
-    "fixture-server": "node fixtures/serve.js"
+    "fixture-server": "node fixtures/serve.js",
+    "mcp": "node bin/blitzhash-mcp.js"
   },
   "keywords": [
-    "security",
-    "headers",
-    "launch-readiness",
-    "seo",
-    "csp",
-    "hsts",
-    "secrets",
+    "mcp",
+    "model-context-protocol",
+    "cursor",
+    "claude-code",
     "vibe-coding",
     "lovable",
+    "bolt",
+    "replit",
+    "supabase",
+    "security-audit",
+    "launch-readiness",
+    "headers",
+    "secrets",
+    "rate-limit",
+    "seo",
     "audit",
     "cli"
   ],
@@ -36,7 +44,7 @@
     "type": "git",
     "url": "git+https://github.com/blitzhash360-web/blitzhash-launch-ready-check.git"
   },
-  "homepage": "https://blitzhash.com",
+  "homepage": "https://blitzhash.com/check",
   "bugs": {
     "url": "https://github.com/blitzhash360-web/blitzhash-launch-ready-check/issues"
   },
@@ -45,6 +53,12 @@
     "src",
     "public",
     "fixtures",
+    "skills",
+    ".cursor-plugin",
+    ".claude-plugin",
+    "mcp.json",
+    ".mcp.json",
+    "server.json",
     "LICENSE",
     "README.md"
   ],
