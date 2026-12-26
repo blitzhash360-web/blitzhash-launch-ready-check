@@ -6,6 +6,7 @@
 [![Node >=18](https://img.shields.io/badge/node-%3E%3D18-brightgreen)](https://nodejs.org)
 [![CI](https://github.com/blitzhash360-web/blitzhash-launch-ready-check/actions/workflows/ci.yml/badge.svg)](https://github.com/blitzhash360-web/blitzhash-launch-ready-check/actions/workflows/ci.yml)
 [![BlitzHash](https://img.shields.io/badge/Built%20by-BlitzHash-0a1628)](https://blitzhash.com)
+[![BlitzHash Launch-Ready Check MCP on mcprush](https://mcprush.com/badge/blitzhash-launch-ready-check-mcp/score.svg)](https://mcprush.com/to/blitzhash-launch-ready-check-mcp?ref=badge)
 
 ![Launch-Ready Check scanning blitzhash.com](docs/screenshot.png)
 <sub>Real output of the CLI scanning our own site, [blitzhash.com](https://blitzhash.com). It scored 89/100: the one finding is a heuristic about rate-limit headers.</sub>
